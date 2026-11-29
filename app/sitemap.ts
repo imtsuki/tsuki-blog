@@ -1,20 +1,27 @@
 import { MetadataRoute } from 'next';
 
-import { postSlugs } from 'lib/content';
+import { postsMetadata } from 'lib/content';
 
 import siteConfig from 'site.config.js';
 
 const sitemap = (): MetadataRoute.Sitemap => {
-  const lastModified = new Date();
+  const latestPostDate = postsMetadata[0]
+    ? new Date(postsMetadata[0].frontmatter.date)
+    : undefined;
 
-  const routes = ['', '/about', '/tags', '/rss.xml'].map((route) => ({
-    url: `${siteConfig.url}${route}`,
-    lastModified,
-  }));
+  const routes: MetadataRoute.Sitemap = [
+    ...['', '/tags', '/rss.xml'].map((route) => ({
+      url: `${siteConfig.url}${route}`,
+      lastModified: latestPostDate,
+    })),
+    {
+      url: `${siteConfig.url}/about`,
+    },
+  ];
 
-  const posts = postSlugs.map((slug) => ({
+  const posts = postsMetadata.map(({ slug, frontmatter }) => ({
     url: `${siteConfig.url}/posts/${slug}`,
-    lastModified,
+    lastModified: new Date(frontmatter.date),
   }));
 
   return [...routes, ...posts];
