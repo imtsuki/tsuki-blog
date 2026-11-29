@@ -8,11 +8,10 @@ import { mdxOptions } from 'lib/compile';
 import { getPostBySlug, postSlugs, postsMetadata } from 'lib/content';
 import * as Log from 'lib/log';
 
-import { Giscus } from 'components/giscus';
+import { Comments } from 'components/comments';
 import { mdxComponents } from 'components/mdx';
 
 import { globalMetadata } from 'app/metadata';
-import siteConfig from 'site.config.js';
 
 export const dynamicParams = false;
 
@@ -55,30 +54,34 @@ const PostPage = async (props: { params: Promise<{ slug: string }> }) => {
   });
 
   return (
-    <article className="prose prose-zinc mx-auto max-w-prose dark:prose-invert prose-headings:font-black">
-      <h1>
-        <span className="shadow-highlight shadow-franklin dark:shadow-blurple">
-          {title}
-        </span>
-      </h1>
-      <time
-        className="mr-2 text-sm text-zinc-500 dark:text-zinc-400"
-        dateTime={date}
-      >
-        {date}
-      </time>
-      <span className="font-fira-code space-x-2 text-sm capitalize text-zinc-500 dark:text-zinc-400">
-        {tags.map((tag) => (
-          <span key={tag} className="inline-flex items-baseline">
-            <IconTag className="mr-0.5 inline self-center" size="1em" />
-            {tag}
-          </span>
-        ))}
-      </span>
-      {content}
-      <hr />
-      <Giscus {...siteConfig.giscus} mapping="specific" term={title} />
-    </article>
+    <>
+      <article className="prose prose-zinc dark:prose-invert prose-headings:font-black mx-auto max-w-prose">
+        <header>
+          <h1>
+            <span className="shadow-highlight shadow-franklin dark:shadow-blurple">
+              {title}
+            </span>
+          </h1>
+          <div className="not-prose flex flex-wrap items-baseline gap-x-2 text-sm text-zinc-500 dark:text-zinc-400">
+            <time dateTime={date}>{date}</time>
+            <ul className="font-fira-code flex flex-wrap items-baseline gap-x-2 capitalize">
+              {tags.map((tag) => (
+                <li key={tag} className="inline-flex items-baseline">
+                  <IconTag
+                    aria-hidden="true"
+                    className="mr-0.5 self-center"
+                    size="1em"
+                  />
+                  {tag}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </header>
+        {content}
+      </article>
+      <Comments term={title} />
+    </>
   );
 };
 

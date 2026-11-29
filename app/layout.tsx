@@ -1,5 +1,6 @@
 import React from 'react';
 
+import { type Metadata, type Viewport } from 'next';
 import Link from 'next/link';
 import { Noto_Serif_SC, Fira_Code } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/react';
@@ -23,8 +24,8 @@ import siteConfig from 'site.config.js';
 import './globals.css';
 import 'katex/dist/katex.min.css';
 
-export const viewport = globalViewport;
-export const metadata = globalMetadata;
+export const viewport: Viewport = globalViewport;
+export const metadata: Metadata = globalMetadata;
 
 const notoSerif = Noto_Serif_SC({
   weight: ['400', '600', '900'],

@@ -1,19 +1,22 @@
-import { Giscus } from 'components/giscus';
+import { type Metadata } from 'next';
 
-import siteConfig from 'site.config.js';
+import { Comments } from 'components/comments';
 
-export const metadata = {
-  title: '关于我',
+const title = '关于我';
+
+export const metadata: Metadata = {
+  title,
   description: 'About me',
 };
 
 const AboutPage = () => {
   return (
-    <article className="prose prose-zinc dark:prose-invert prose-headings:font-black mx-auto max-w-prose">
-      <h1>{metadata.title}</h1>
-      <hr />
-      <Giscus {...siteConfig.giscus} mapping="specific" term="About" />
-    </article>
+    <>
+      <article className="prose prose-zinc dark:prose-invert prose-headings:font-black mx-auto max-w-prose">
+        <h1>{title}</h1>
+      </article>
+      <Comments term="About" />
+    </>
   );
 };
 
