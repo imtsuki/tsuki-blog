@@ -2,6 +2,7 @@ import { Viewport, Metadata } from 'next';
 import siteConfig from 'site.config.js';
 
 export const globalMetadata = {
+  metadataBase: new URL(siteConfig.url),
   title: {
     default: siteConfig.title,
     template: `%s | ${siteConfig.title}`,
