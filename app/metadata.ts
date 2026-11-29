@@ -7,7 +7,6 @@ export const globalMetadata = {
     template: `%s | ${siteConfig.title}`,
   },
   description: siteConfig.description,
-  manifest: '/site.webmanifest',
   robots: {
     index: true,
     follow: true,
