@@ -33,17 +33,10 @@ export const generateMetadata = async (props: {
   return {
     title,
     description,
-    twitter: {
-      ...globalMetadata.twitter,
-      title,
-      description,
-    },
     openGraph: {
       ...globalMetadata.openGraph,
       type: 'article',
       publishedTime: metadata.frontmatter.date,
-      title,
-      description,
     },
   };
 };
