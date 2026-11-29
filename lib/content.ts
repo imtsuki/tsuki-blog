@@ -12,9 +12,7 @@ export const postFiles = fs
   // Only include md(x) files
   .filter((path) => /\.mdx?$/.test(path));
 
-export const postSlugs = postFiles.map((filename) =>
-  filename.replace(/\.mdx?$/, ''),
-);
+export const postSlugs = postFiles.map((filename) => filename.replace(/\.mdx?$/, ''));
 
 export const getFilePathBySlug = (slug: string) => {
   const mdxFilePath = path.join(POSTS_ROOT, `${slug}.mdx`);
@@ -49,10 +47,7 @@ export type Frontmatter = {
   tags: string[];
 };
 
-const parseFrontmatter = (
-  data: Record<string, unknown>,
-  slug: string,
-): Frontmatter => {
+const parseFrontmatter = (data: Record<string, unknown>, slug: string): Frontmatter => {
   if (!(data.date instanceof Date)) {
     throw new Error(`Invalid frontmatter date for post "${slug}"`);
   }

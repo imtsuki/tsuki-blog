@@ -25,11 +25,7 @@
 
 @utility prose-zinc {
   --tw-prose-pre-bg: var(--color-zinc-100);
-  --tw-prose-invert-pre-bg: color-mix(
-    in srgb,
-    var(--color-zinc-800),
-    transparent 50%
-  );
+  --tw-prose-invert-pre-bg: color-mix(in srgb, var(--color-zinc-800), transparent 50%);
 }
 
 @layer base {

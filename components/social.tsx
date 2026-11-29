@@ -27,57 +27,29 @@ export const Social = ({ href, title, Icon }: SocialProps) => {
 };
 
 export const Github = () => (
-  <Social
-    href={siteConfig.links.github}
-    title="GitHub"
-    Icon={IconBrandGithub}
-  />
+  <Social href={siteConfig.links.github} title="GitHub" Icon={IconBrandGithub} />
 );
 
 export const Twitter = () => (
-  <Social
-    href={siteConfig.links.twitter}
-    title="Twitter"
-    Icon={IconBrandTwitter}
-  />
+  <Social href={siteConfig.links.twitter} title="Twitter" Icon={IconBrandTwitter} />
 );
 
 export const Mastodon = () => (
-  <Social
-    href={siteConfig.links.mastodon}
-    title="Mastodon"
-    Icon={IconBrandMastodon}
-  />
+  <Social href={siteConfig.links.mastodon} title="Mastodon" Icon={IconBrandMastodon} />
 );
 
 export const Linkedin = () => (
-  <Social
-    href={siteConfig.links.linkedin}
-    title="LinkedIn"
-    Icon={IconBrandLinkedin}
-  />
+  <Social href={siteConfig.links.linkedin} title="LinkedIn" Icon={IconBrandLinkedin} />
 );
 
 export const Instagram = () => (
-  <Social
-    href={siteConfig.links.instagram}
-    title="Instagram"
-    Icon={IconBrandInstagram}
-  />
+  <Social href={siteConfig.links.instagram} title="Instagram" Icon={IconBrandInstagram} />
 );
 
 export const Email = () => (
-  <Social
-    href={`mailto:${siteConfig.author.email}`}
-    title="Email"
-    Icon={IconMail}
-  />
+  <Social href={`mailto:${siteConfig.author.email}`} title="Email" Icon={IconMail} />
 );
 
 export const Telegram = () => (
-  <Social
-    href={siteConfig.links.telegram}
-    title="Telegram"
-    Icon={IconBrandTelegram}
-  />
+  <Social href={siteConfig.links.telegram} title="Telegram" Icon={IconBrandTelegram} />
 );

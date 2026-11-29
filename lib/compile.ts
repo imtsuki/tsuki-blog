@@ -34,12 +34,7 @@ const injectImageSizeAttributes = (node: import('hast').Element) => {
 };
 
 export const mdxOptions = {
-  remarkPlugins: [
-    remarkGfm,
-    remarkDirective,
-    remarkTransformDirectives,
-    remarkMath,
-  ],
+  remarkPlugins: [remarkGfm, remarkDirective, remarkTransformDirectives, remarkMath],
   rehypePlugins: [
     rehypeUnwrapImages,
     [
