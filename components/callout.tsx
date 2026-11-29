@@ -5,12 +5,12 @@ import type { JSX } from 'react';
 const callout = cva(
   [
     'my-5',
-    'p-3',
+    'px-4',
+    'py-3',
     'font-sans',
     'text-sm',
     'leading-normal',
     'rounded-md',
-    'border-l-[6px]',
     '*:last:mb-0',
     '*:first:mt-0',
     '*:first:before:font-bold',
@@ -19,34 +19,29 @@ const callout = cva(
     variants: {
       type: {
         note: [
-          'border-zinc-600',
           'bg-zinc-100',
           'dark:bg-zinc-800',
           "*:first:before:content-['Note:_']",
         ],
         info: [
-          'border-blue-600',
           'bg-blue-100/50',
           'dark:bg-blue-700/25',
           'dark:text-blue-50',
           "*:first:before:content-['Info:_']",
         ],
         tip: [
-          'border-green-600',
           'bg-green-100/75',
           'dark:bg-green-700/25',
           'dark:text-green-50',
           "*:first:before:content-['Tip:_']",
         ],
         warning: [
-          'border-amber-600',
           'bg-amber-100/50',
           'dark:bg-amber-700/25',
           'dark:text-amber-50',
           "*:first:before:content-['Warning:_']",
         ],
         danger: [
-          'border-red-600',
           'bg-red-100/50',
           'dark:bg-red-700/25',
           'dark:text-red-50',
