@@ -18,11 +18,7 @@ const callout = cva(
   {
     variants: {
       type: {
-        note: [
-          'bg-zinc-100',
-          'dark:bg-zinc-800',
-          "*:first:before:content-['Note:_']",
-        ],
+        note: ['bg-zinc-100', 'dark:bg-zinc-800', "*:first:before:content-['Note:_']"],
         info: [
           'bg-blue-100/50',
           'dark:bg-blue-700/25',
@@ -55,8 +51,7 @@ const callout = cva(
   },
 );
 
-export type CalloutProps = JSX.IntrinsicElements['aside'] &
-  VariantProps<typeof callout>;
+export type CalloutProps = JSX.IntrinsicElements['aside'] & VariantProps<typeof callout>;
 
 export const Callout = ({ type = 'warning', children }: CalloutProps) => (
   <aside role="note" className={callout({ type })}>

@@ -26,7 +26,7 @@ const TagsPage = async () => {
   );
 
   return (
-    <article className="prose prose-zinc mx-auto max-w-prose dark:prose-invert prose-headings:font-black">
+    <article className="prose prose-zinc dark:prose-invert prose-headings:font-black mx-auto max-w-prose">
       <h1>Tags</h1>
       {Object.keys(tags).map((tag) => (
         <div key={tag}>
@@ -35,7 +35,7 @@ const TagsPage = async () => {
             {tags[tag].map(({ title, slug, date }) => (
               <li className="flex space-x-4 max-[320px]:flex-col" key={slug}>
                 <time
-                  className="shrink-0 grow-0 lining-nums tabular-nums text-zinc-500 dark:text-zinc-400"
+                  className="shrink-0 grow-0 text-zinc-500 lining-nums tabular-nums dark:text-zinc-400"
                   dateTime={date}
                 >
                   {date}

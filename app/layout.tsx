@@ -7,15 +7,7 @@ import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 
 import { Logo } from 'components/logo';
-import {
-  Github,
-  Twitter,
-  Mastodon,
-  Instagram,
-  Telegram,
-  Linkedin,
-  Email,
-} from 'components/social';
+import { Github, Twitter, Mastodon, Instagram, Telegram, Linkedin, Email } from 'components/social';
 
 import { globalViewport, globalMetadata } from './metadata';
 
@@ -50,7 +42,7 @@ const RootLayout = ({ children }: { children: React.ReactNode }) => {
         <div
           className={`container mx-auto min-h-screen min-w-[360px] px-5 ${notoSerif.variable} ${firaCode.variable} font-noto-serif`}
         >
-          <header className="mx-auto mb-12 mt-8 flex max-w-prose items-center justify-between">
+          <header className="mx-auto mt-8 mb-12 flex max-w-prose items-center justify-between">
             <Link href="/" aria-label={`Home | ${siteConfig.title}`}>
               <Logo />
             </Link>
@@ -65,8 +57,7 @@ const RootLayout = ({ children }: { children: React.ReactNode }) => {
           <main className="mx-auto my-12">{children}</main>
           <footer className="mx-auto my-12 flex max-w-prose items-baseline justify-between max-[480px]:flex-col max-[480px]:items-center max-[480px]:space-y-2">
             <small>
-              Copyright © {new Date().getFullYear()} {siteConfig.author.name}.
-              Built with{' '}
+              Copyright © {new Date().getFullYear()} {siteConfig.author.name}. Built with{' '}
               <a href="https://nextjs.org/" target="_blank" rel="noreferrer">
                 Next.js
               </a>

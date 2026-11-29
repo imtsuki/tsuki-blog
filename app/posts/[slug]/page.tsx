@@ -58,20 +58,14 @@ const PostPage = async (props: { params: Promise<{ slug: string }> }) => {
       <article className="prose prose-zinc dark:prose-invert prose-headings:font-black mx-auto max-w-prose">
         <header>
           <h1>
-            <span className="shadow-highlight shadow-franklin dark:shadow-blurple">
-              {title}
-            </span>
+            <span className="shadow-highlight shadow-franklin dark:shadow-blurple">{title}</span>
           </h1>
           <div className="not-prose flex flex-wrap items-baseline gap-x-2 text-sm text-zinc-500 dark:text-zinc-400">
             <time dateTime={date}>{date}</time>
             <ul className="font-fira-code flex flex-wrap items-baseline gap-x-2 capitalize">
               {tags.map((tag) => (
                 <li key={tag} className="inline-flex items-baseline">
-                  <IconTag
-                    aria-hidden="true"
-                    className="mr-0.5 self-center"
-                    size="1em"
-                  />
+                  <IconTag aria-hidden="true" className="mr-0.5 self-center" size="1em" />
                   {tag}
                 </li>
               ))}

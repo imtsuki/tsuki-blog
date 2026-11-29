@@ -5,9 +5,7 @@ import { postsMetadata } from 'lib/content';
 import siteConfig from 'site.config.js';
 
 const sitemap = (): MetadataRoute.Sitemap => {
-  const latestPostDate = postsMetadata[0]
-    ? new Date(postsMetadata[0].frontmatter.date)
-    : undefined;
+  const latestPostDate = postsMetadata[0] ? new Date(postsMetadata[0].frontmatter.date) : undefined;
 
   const routes: MetadataRoute.Sitemap = [
     ...['', '/tags', '/rss.xml'].map((route) => ({

@@ -1,11 +1,7 @@
 import { visit } from 'unist-util-visit';
 
 import type { Paragraph, Root, Text } from 'mdast';
-import type {
-  ContainerDirective,
-  LeafDirective,
-  TextDirective,
-} from 'mdast-util-directive';
+import type { ContainerDirective, LeafDirective, TextDirective } from 'mdast-util-directive';
 import type { MdxJsxFlowElement, MdxJsxTextElement } from 'mdast-util-mdx-jsx';
 
 import type { AnnotationProps } from 'components/annotation';
@@ -13,22 +9,25 @@ import type { CalloutProps } from 'components/callout';
 
 export const exhaustiveVariants =
   <T>() =>
-  <U extends T[]>(
-    array: U & ([T] extends [U[number]] ? unknown : 'missing array member(s)'),
-  ) =>
+  <U extends T[]>(array: U & ([T] extends [U[number]] ? unknown : 'missing array member(s)')) =>
     array;
 
-export const CALLOUT_TYPES = exhaustiveVariants<
-  NonNullable<CalloutProps['type']>
->()(['note', 'info', 'tip', 'warning', 'danger']);
+export const CALLOUT_TYPES = exhaustiveVariants<NonNullable<CalloutProps['type']>>()([
+  'note',
+  'info',
+  'tip',
+  'warning',
+  'danger',
+]);
 
-export const ANNOTATION_TYPES = exhaustiveVariants<
-  NonNullable<AnnotationProps['type']>
->()(['box', 'circle', 'highlight', 'underline']);
+export const ANNOTATION_TYPES = exhaustiveVariants<NonNullable<AnnotationProps['type']>>()([
+  'box',
+  'circle',
+  'highlight',
+  'underline',
+]);
 
-const isAnnotationType = (
-  name: string,
-): name is (typeof ANNOTATION_TYPES)[number] =>
+const isAnnotationType = (name: string): name is (typeof ANNOTATION_TYPES)[number] =>
   (ANNOTATION_TYPES as readonly string[]).includes(name);
 
 const isCalloutType = (name: string): name is (typeof CALLOUT_TYPES)[number] =>
@@ -51,9 +50,7 @@ const toCallout = (node: ContainerDirective): MdxJsxFlowElement => ({
 const toTweet = (node: LeafDirective): MdxJsxFlowElement => ({
   type: 'mdxJsxFlowElement',
   name: 'Tweet',
-  attributes: [
-    { type: 'mdxJsxAttribute', name: 'id', value: node.attributes?.id },
-  ],
+  attributes: [{ type: 'mdxJsxAttribute', name: 'id', value: node.attributes?.id }],
   children: [],
 });
 

@@ -6,8 +6,7 @@ import siteConfig from 'site.config.js';
 export const dynamic = 'force-static';
 
 export const GET = async () => {
-  const getPublicUrlBySlug = (slug: string) =>
-    `${siteConfig.url}/posts/${slug}`;
+  const getPublicUrlBySlug = (slug: string) => `${siteConfig.url}/posts/${slug}`;
 
   const feed = new Feed({
     title: siteConfig.title,
