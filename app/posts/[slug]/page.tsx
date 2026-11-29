@@ -11,6 +11,7 @@ import * as Log from 'lib/log';
 import { Giscus } from 'components/giscus';
 import { mdxComponents } from 'components/mdx';
 
+import { globalMetadata } from 'app/metadata';
 import siteConfig from 'site.config.js';
 
 export const dynamicParams = false;
@@ -33,9 +34,12 @@ export const generateMetadata = async (props: {
     title,
     description,
     twitter: {
+      ...globalMetadata.twitter,
       title,
+      description,
     },
     openGraph: {
+      ...globalMetadata.openGraph,
       type: 'article',
       publishedTime: metadata.frontmatter.date,
       title,
