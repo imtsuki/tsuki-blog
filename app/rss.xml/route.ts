@@ -14,7 +14,7 @@ export const GET = async () => {
     description: siteConfig.description,
     id: siteConfig.url,
     link: siteConfig.url,
-    image: `${siteConfig.url}/icon.png`,
+    image: `${siteConfig.url}/icon-512.png`,
     favicon: `${siteConfig.url}/favicon.ico`,
     copyright: siteConfig.author.name,
     author: {
