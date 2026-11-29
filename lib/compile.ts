@@ -17,11 +17,7 @@ import { type MDXRemoteProps } from 'next-mdx-remote/rsc';
 import { remarkTransformDirectives } from 'lib/directives';
 import * as Log from 'lib/log';
 
-const injectImageSizeAttributes = (
-  node: import('hast').Element,
-  index: number,
-  parent: Element,
-) => {
+const injectImageSizeAttributes = (node: import('hast').Element) => {
   if (!node.properties || !node.properties.src) {
     Log.warn('img node without src', node);
     return;
