@@ -2,17 +2,10 @@ import { type Metadata } from 'next';
 
 import { compileMDX } from 'next-mdx-remote/rsc';
 
-import { format } from 'date-fns/format';
-import { utc } from '@date-fns/utc';
 import { IconTag } from '@tabler/icons-react';
 
 import { mdxOptions } from 'lib/compile';
-import {
-  getSourceBySlug,
-  postSlugs,
-  postsMetadata,
-  type Frontmatter,
-} from 'lib/content';
+import { getPostBySlug, postSlugs, postsMetadata } from 'lib/content';
 import * as Log from 'lib/log';
 
 import { Giscus } from 'components/giscus';
@@ -43,6 +36,8 @@ export const generateMetadata = async (props: {
       title,
     },
     openGraph: {
+      type: 'article',
+      publishedTime: metadata.frontmatter.date,
       title,
       description,
     },
@@ -51,14 +46,14 @@ export const generateMetadata = async (props: {
 
 const PostPage = async (props: { params: Promise<{ slug: string }> }) => {
   const params = await props.params;
-  const source = await getSourceBySlug(params.slug);
-
   const {
-    content,
     frontmatter: { title, date, tags },
-  } = await compileMDX<Frontmatter>({
+    content: source,
+  } = await getPostBySlug(params.slug);
+
+  const { content } = await compileMDX({
     source,
-    options: { mdxOptions, parseFrontmatter: true },
+    options: { mdxOptions },
     components: mdxComponents,
   });
 
@@ -73,7 +68,7 @@ const PostPage = async (props: { params: Promise<{ slug: string }> }) => {
         className="mr-2 text-sm text-zinc-500 dark:text-zinc-400"
         dateTime={date}
       >
-        {format(date, 'yyyy-MM-dd', { in: utc })}
+        {date}
       </time>
       <span className="font-fira-code space-x-2 text-sm capitalize text-zinc-500 dark:text-zinc-400">
         {tags.map((tag) => (

@@ -24,14 +24,14 @@ export const getFilePathBySlug = (slug: string) => {
   return filePath;
 };
 
-export const getSourceBySlug = async (slug: string) => {
+const getSourceBySlug = async (slug: string) => {
   const filePath = getFilePathBySlug(slug);
 
   const source = await fs.promises.readFile(filePath, 'utf8');
   return source;
 };
 
-export const getSourceBySlugSync = (slug: string) => {
+const getSourceBySlugSync = (slug: string) => {
   const filePath = getFilePathBySlug(slug);
 
   const source = fs.readFileSync(filePath, 'utf8');
@@ -49,26 +49,39 @@ export type Frontmatter = {
   tags: string[];
 };
 
-export const postsMetadata = (
-  postSlugs.map((slug) => {
-    const source = getSourceBySlugSync(slug);
+const parseFrontmatter = (
+  data: Record<string, unknown>,
+  slug: string,
+): Frontmatter => {
+  if (!(data.date instanceof Date)) {
+    throw new Error(`Invalid frontmatter date for post "${slug}"`);
+  }
 
-    const { data: frontmatter } = matter(source);
+  return {
+    ...(data as Omit<Frontmatter, 'date'>),
+    date: data.date.toISOString().slice(0, 10),
+    description: (data.description as string | null) || undefined,
+  };
+};
+
+export const getPostBySlug = async (slug: string) => {
+  const source = await getSourceBySlug(slug);
+  const { data, content } = matter(source);
+
+  return {
+    frontmatter: parseFrontmatter(data, slug),
+    content,
+  };
+};
+
+export const postsMetadata = postSlugs
+  .map((slug) => {
+    const source = getSourceBySlugSync(slug);
+    const { data } = matter(source);
 
     return {
-      frontmatter,
+      frontmatter: parseFrontmatter(data, slug),
       slug,
     };
-  }) as {
-    frontmatter: Frontmatter;
-    slug: string;
-  }[]
-).sort((a, b) => {
-  if (a.frontmatter.date < b.frontmatter.date) {
-    return 1;
-  } else if (a.frontmatter.date > b.frontmatter.date) {
-    return -1;
-  } else {
-    return 0;
-  }
-});
+  })
+  .sort((a, b) => b.frontmatter.date.localeCompare(a.frontmatter.date));
