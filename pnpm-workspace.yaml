@@ -1,2 +1,5 @@
 allowBuilds:
   sharp: false
+
+overrides:
+  katex: ^0.19.1
