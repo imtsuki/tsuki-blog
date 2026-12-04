@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 const AboutPage = () => {
   return (
     <>
-      <article className="prose prose-zinc dark:prose-invert prose-headings:font-black mx-auto max-w-prose">
+      <article className="mx-auto prose max-w-prose prose-zinc dark:prose-invert prose-headings:font-black">
         <h1>{title}</h1>
       </article>
       <Comments term="About" />

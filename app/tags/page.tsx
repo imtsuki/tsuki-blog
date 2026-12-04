@@ -26,7 +26,7 @@ const TagsPage = async () => {
   );
 
   return (
-    <article className="prose prose-zinc dark:prose-invert prose-headings:font-black mx-auto max-w-prose">
+    <article className="mx-auto prose max-w-prose prose-zinc dark:prose-invert prose-headings:font-black">
       <h1>Tags</h1>
       {Object.keys(tags).map((tag) => (
         <div key={tag}>
