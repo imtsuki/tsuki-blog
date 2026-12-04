@@ -45,7 +45,7 @@ const PostPage = async (props: { params: Promise<{ slug: string }> }) => {
     content: source,
   } = await getPostBySlug(params.slug);
 
-  const content = await compileMDX(source, mdxComponents);
+  const Content = await compileMDX(source);
 
   return (
     <>
@@ -66,7 +66,7 @@ const PostPage = async (props: { params: Promise<{ slug: string }> }) => {
             </ul>
           </div>
         </header>
-        {content}
+        <Content components={mdxComponents} />
       </article>
       <Comments term={title} />
     </>
