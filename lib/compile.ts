@@ -1,6 +1,5 @@
 import path from 'node:path';
 import { readFileSync } from 'node:fs';
-import { createElement } from 'react';
 import * as runtime from 'react/jsx-runtime';
 
 import { evaluate, type EvaluateOptions } from '@mdx-js/mdx';
@@ -61,10 +60,7 @@ export const mdxOptions = {
   ],
 } satisfies EvaluateOptions;
 
-export const compileMDX = async (
-  source: string,
-  components?: Parameters<Awaited<ReturnType<typeof evaluate>>['default']>[0]['components'],
-) => {
+export const compileMDX = async (source: string) => {
   const { default: Content } = await evaluate(source, mdxOptions);
-  return createElement(Content, { components });
+  return Content;
 };
