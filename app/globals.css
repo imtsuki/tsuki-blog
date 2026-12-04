@@ -57,7 +57,7 @@
   }
 
   .prose blockquote {
-    @apply not-italic;
+    @apply font-normal not-italic;
   }
 
   .prose blockquote p:first-of-type::before {
