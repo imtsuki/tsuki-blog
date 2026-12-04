@@ -1,5 +1,9 @@
 import path from 'node:path';
 import { readFileSync } from 'node:fs';
+import { createElement } from 'react';
+import * as runtime from 'react/jsx-runtime';
+
+import { evaluate, type EvaluateOptions } from '@mdx-js/mdx';
 
 import remarkDirective from 'remark-directive';
 import remarkGfm from 'remark-gfm';
@@ -11,8 +15,6 @@ import rehypeRewrite from 'rehype-rewrite';
 import rehypeUnwrapImages from 'rehype-unwrap-images';
 
 import { imageSize } from 'image-size';
-
-import { type MDXRemoteProps } from 'next-mdx-remote/rsc';
 
 import { remarkTransformDirectives } from 'lib/directives';
 import * as Log from 'lib/log';
@@ -34,6 +36,7 @@ const injectImageSizeAttributes = (node: import('hast').Element) => {
 };
 
 export const mdxOptions = {
+  ...runtime,
   remarkPlugins: [remarkGfm, remarkDirective, remarkTransformDirectives, remarkMath],
   rehypePlugins: [
     rehypeUnwrapImages,
@@ -56,4 +59,12 @@ export const mdxOptions = {
       },
     ],
   ],
-} satisfies NonNullable<MDXRemoteProps['options']>['mdxOptions'];
+} satisfies EvaluateOptions;
+
+export const compileMDX = async (
+  source: string,
+  components?: Parameters<Awaited<ReturnType<typeof evaluate>>['default']>[0]['components'],
+) => {
+  const { default: Content } = await evaluate(source, mdxOptions);
+  return createElement(Content, { components });
+};
