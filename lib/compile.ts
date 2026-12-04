@@ -10,14 +10,16 @@ import remarkMath from 'remark-math';
 
 import rehypeKatex from 'rehype-katex';
 import rehypeShiki from '@shikijs/rehype';
-import rehypeRewrite from 'rehype-rewrite';
 import rehypeUnwrapImages from 'rehype-unwrap-images';
+
+import { visit } from 'unist-util-visit';
+import type { Element, Root } from 'hast';
 
 import { imageSize } from 'image-size';
 
 import { remarkTransformDirectives } from 'lib/directives';
 
-const injectImageSizeAttributes = (node: import('hast').Element) => {
+const injectImageSizeAttributes = (node: Element) => {
   if (!node.properties || !node.properties.src) {
     console.warn('img node without src', node);
     return;
@@ -33,18 +35,20 @@ const injectImageSizeAttributes = (node: import('hast').Element) => {
   }
 };
 
+const rehypeImageSize = () => (tree: Root) => {
+  visit(tree, 'element', (node) => {
+    if (node.tagName === 'img') {
+      injectImageSizeAttributes(node);
+    }
+  });
+};
+
 export const mdxOptions = {
   ...runtime,
   remarkPlugins: [remarkGfm, remarkDirective, remarkTransformDirectives, remarkMath],
   rehypePlugins: [
     rehypeUnwrapImages,
-    [
-      rehypeRewrite,
-      {
-        selector: 'img',
-        rewrite: injectImageSizeAttributes,
-      },
-    ],
+    rehypeImageSize,
     rehypeKatex,
     [
       rehypeShiki,
