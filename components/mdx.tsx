@@ -12,13 +12,25 @@ import type { JSX } from 'react';
 
 /** Custom components/renderers to pass to MDX. */
 export const mdxComponents = {
-  a: ({ href, ...props }: JSX.IntrinsicElements['a']) => {
+  a: ({ href, children, ...props }: JSX.IntrinsicElements['a']) => {
     if (href && href.startsWith('/')) {
-      return <Link href={href} {...props} />;
+      return (
+        <Link href={href} {...props}>
+          {children}
+        </Link>
+      );
     } else if (href && !href.startsWith('#')) {
-      return <a href={href} target="_blank" rel="noreferrer" {...props} />;
+      return (
+        <a href={href} target="_blank" rel="noreferrer" {...props}>
+          {children}
+        </a>
+      );
     } else {
-      return <a href={href} {...props} />;
+      return (
+        <a href={href} {...props}>
+          {children}
+        </a>
+      );
     }
   },
   img: ({
