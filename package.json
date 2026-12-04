@@ -32,7 +32,6 @@
     "rough-notation": "^0.5.1"
   },
   "devDependencies": {
-    "@next/env": "16.5.0",
     "@shikijs/rehype": "^4.6.0",
     "@tailwindcss/turbopack": "^4.3.5",
     "@tailwindcss/typography": "^0.5.20",
@@ -52,7 +51,6 @@
     "remark-directive": "^4.0.0",
     "remark-gfm": "^4.0.1",
     "remark-math": "^6.0.0",
-    "shiki": "^4.6.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2",
     "unist-util-visit": "^5.2.0",
