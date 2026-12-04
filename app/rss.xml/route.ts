@@ -1,6 +1,6 @@
 import { Feed } from 'feed';
 
-import { postsMetadata } from 'lib/content';
+import { getPostsMetadata } from 'lib/content';
 import siteConfig from 'site.config';
 
 export const dynamic = 'force-static';
@@ -22,7 +22,8 @@ export const GET = async () => {
     },
   });
 
-  postsMetadata.forEach(({ frontmatter, slug }) => {
+  const posts = await getPostsMetadata();
+  posts.forEach(({ frontmatter, slug }) => {
     feed.addItem({
       title: frontmatter.title,
       description: frontmatter.description,

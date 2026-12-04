@@ -1,7 +1,6 @@
 ---
 title: LL(1) 语法分析及抽象语法树的构建
 date: 2018-03-16
-description:
 tags:
   - PL
 ---

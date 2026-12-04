@@ -2,7 +2,7 @@ import { type Metadata } from 'next';
 
 import { IconTag } from '@tabler/icons-react';
 
-import { getPostBySlug, postSlugs, postsMetadata } from 'lib/content';
+import { getPost, getPostsMetadata } from 'lib/content';
 
 import { Comments } from 'components/comments';
 import { MDXContent } from 'components/mdx';
@@ -15,15 +15,10 @@ export const dynamicParams = false;
 
 export const generateMetadata = async (props: PageProps<'/posts/[slug]'>): Promise<Metadata> => {
   const params = await props.params;
-  const metadata = postsMetadata.find((post) => post.slug === params.slug);
+  const { frontmatter } = await getPost(params.slug);
 
-  if (!metadata) {
-    console.warn('no metadata found for slug', params.slug);
-    return {};
-  }
-
-  const title = metadata.frontmatter.title;
-  const description = metadata.frontmatter.description ?? title;
+  const title = frontmatter.title;
+  const description = frontmatter.description ?? title;
 
   return {
     title,
@@ -31,7 +26,7 @@ export const generateMetadata = async (props: PageProps<'/posts/[slug]'>): Promi
     openGraph: {
       ...globalMetadata.openGraph,
       type: 'article',
-      publishedTime: metadata.frontmatter.date,
+      publishedTime: frontmatter.date,
     },
   };
 };
@@ -40,8 +35,8 @@ const PostPage = async (props: PageProps<'/posts/[slug]'>) => {
   const params = await props.params;
   const {
     frontmatter: { title, date, tags },
-    content: source,
-  } = await getPostBySlug(params.slug);
+    file,
+  } = await getPost(params.slug);
 
   return (
     <>
@@ -62,7 +57,7 @@ const PostPage = async (props: PageProps<'/posts/[slug]'>) => {
             </ul>
           </div>
         </header>
-        <MDXContent source={source} />
+        <MDXContent file={file} />
       </article>
       <Comments term={title} />
     </>
@@ -70,7 +65,8 @@ const PostPage = async (props: PageProps<'/posts/[slug]'>) => {
 };
 
 export const generateStaticParams = async () => {
-  return postSlugs.map((slug) => ({ slug }));
+  const posts = await getPostsMetadata();
+  return posts.map(({ slug }) => ({ slug }));
 };
 
 export default PostPage;
