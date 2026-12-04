@@ -30,7 +30,6 @@ const siteConfig = {
     inputPosition: 'top',
     theme: 'preferred_color_scheme',
     lang: 'en',
-    loading: 'lazy',
   } satisfies Omit<GiscusProps, 'mapping' | 'term'>,
 };
 
