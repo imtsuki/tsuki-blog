@@ -1,10 +1,8 @@
 import { type Metadata } from 'next';
 
-import { compileMDX } from 'next-mdx-remote/rsc';
-
 import { IconTag } from '@tabler/icons-react';
 
-import { mdxOptions } from 'lib/compile';
+import { compileMDX } from 'lib/compile';
 import { getPostBySlug, postSlugs, postsMetadata } from 'lib/content';
 import * as Log from 'lib/log';
 
@@ -47,11 +45,7 @@ const PostPage = async (props: { params: Promise<{ slug: string }> }) => {
     content: source,
   } = await getPostBySlug(params.slug);
 
-  const { content } = await compileMDX({
-    source,
-    options: { mdxOptions },
-    components: mdxComponents,
-  });
+  const content = await compileMDX(source, mdxComponents);
 
   return (
     <>
