@@ -2,7 +2,7 @@ import { type Metadata } from 'next';
 import Link from 'next/link';
 
 import { postsMetadata } from 'lib/content';
-import siteConfig from 'site.config.js';
+import siteConfig from 'site.config';
 
 export const metadata: Metadata = {
   title: `Posts | ${siteConfig.title}`,

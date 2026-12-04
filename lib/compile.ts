@@ -16,11 +16,10 @@ import rehypeUnwrapImages from 'rehype-unwrap-images';
 import { imageSize } from 'image-size';
 
 import { remarkTransformDirectives } from 'lib/directives';
-import * as Log from 'lib/log';
 
 const injectImageSizeAttributes = (node: import('hast').Element) => {
   if (!node.properties || !node.properties.src) {
-    Log.warn('img node without src', node);
+    console.warn('img node without src', node);
     return;
   }
   const src = node.properties.src as string;
@@ -30,7 +29,7 @@ const injectImageSizeAttributes = (node: import('hast').Element) => {
     node.properties.width = width;
     node.properties.height = height;
   } else {
-    Log.warn(`Image ${src} is not local.`);
+    console.warn(`Image ${src} is not local.`);
   }
 };
 

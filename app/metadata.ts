@@ -1,5 +1,5 @@
 import { Viewport, Metadata } from 'next';
-import siteConfig from 'site.config.js';
+import siteConfig from 'site.config';
 
 export const globalMetadata = {
   metadataBase: new URL(siteConfig.url),

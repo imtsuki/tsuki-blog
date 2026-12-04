@@ -2,7 +2,7 @@ import { MetadataRoute } from 'next';
 
 import { postsMetadata } from 'lib/content';
 
-import siteConfig from 'site.config.js';
+import siteConfig from 'site.config';
 
 const sitemap = (): MetadataRoute.Sitemap => {
   const latestPostDate = postsMetadata[0] ? new Date(postsMetadata[0].frontmatter.date) : undefined;

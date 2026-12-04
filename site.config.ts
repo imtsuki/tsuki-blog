@@ -1,3 +1,5 @@
+import type { GiscusProps } from '@giscus/react';
+
 const siteConfig = {
   title: '静海',
   description: "Tsuki's Blog",
@@ -17,7 +19,6 @@ const siteConfig = {
   twitter: {
     handle: '@imtsuki',
   },
-  /** @type {import('@giscus/react').GiscusProps} */
   giscus: {
     repo: 'imtsuki/tsuki-blog',
     repoId: 'MDEwOlJlcG9zaXRvcnkxNTA1OTAxMTg=',
@@ -29,7 +30,7 @@ const siteConfig = {
     inputPosition: 'top',
     theme: 'preferred_color_scheme',
     lang: 'en',
-  },
+  } satisfies Omit<GiscusProps, 'mapping' | 'term'>,
 };
 
 export default siteConfig;

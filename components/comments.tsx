@@ -2,7 +2,7 @@
 
 import Giscus from '@giscus/react';
 
-import siteConfig from 'site.config.js';
+import siteConfig from 'site.config';
 
 export type CommentsProps = {
   term: string;

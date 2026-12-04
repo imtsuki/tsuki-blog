@@ -1,3 +1,4 @@
+import type { Route } from 'next';
 import Image, { type ImageProps } from 'next/image';
 import Link from 'next/link';
 import { evaluate } from '@mdx-js/mdx';
@@ -15,7 +16,7 @@ export const mdxComponents = {
   a: ({ href, children, ...props }: JSX.IntrinsicElements['a']) => {
     if (href && href.startsWith('/')) {
       return (
-        <Link href={href} {...props}>
+        <Link href={href as Route} {...props}>
           {children}
         </Link>
       );

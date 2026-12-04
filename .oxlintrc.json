@@ -4,9 +4,6 @@
   "categories": {
     "correctness": "error"
   },
-  "rules": {
-    "import/namespace": "off"
-  },
   "options": {
     "typeAware": true
   },

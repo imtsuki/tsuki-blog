@@ -1,6 +1,6 @@
 import { MetadataRoute } from 'next';
 
-import siteConfig from 'site.config.js';
+import siteConfig from 'site.config';
 
 const manifest = (): MetadataRoute.Manifest => ({
   name: siteConfig.title,
