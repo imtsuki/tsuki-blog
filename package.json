@@ -6,7 +6,7 @@
   "author": "imtsuki <me@qjx.app>",
   "license": "MIT",
   "type": "module",
-  "packageManager": "pnpm@12.23.0",
+  "packageManager": "pnpm@12.26.0",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -18,13 +18,13 @@
   "dependencies": {
     "@giscus/react": "^3.1.0",
     "@mdx-js/mdx": "^3.1.1",
-    "@tabler/icons-react": "^3.53.0",
+    "@tabler/icons-react": "^3.55.0",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.1.1",
     "class-variance-authority": "^0.7.1",
     "feed": "^6.0.0",
     "katex": "^0.19.1",
-    "next": "16.4.6",
+    "next": "16.5.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-intersection-observer": "^11.0.1",
@@ -32,7 +32,7 @@
     "rough-notation": "^0.5.1"
   },
   "devDependencies": {
-    "@next/env": "16.4.6",
+    "@next/env": "16.5.0",
     "@shikijs/rehype": "^4.6.0",
     "@tailwindcss/postcss": "^4.3.5",
     "@tailwindcss/typography": "^0.5.20",
@@ -42,7 +42,7 @@
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "gray-matter": "^4.0.3",
-    "image-size": "^2.2.0",
+    "image-size": "^2.3.0",
     "mdast-util-directive": "^3.2.1",
     "mdast-util-mdx-jsx": "^3.2.2",
     "oxfmt": "^0.81.0",
