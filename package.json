@@ -34,7 +34,7 @@
   "devDependencies": {
     "@next/env": "16.5.0",
     "@shikijs/rehype": "^4.6.0",
-    "@tailwindcss/postcss": "^4.3.5",
+    "@tailwindcss/turbopack": "^4.3.5",
     "@tailwindcss/typography": "^0.5.20",
     "@types/hast": "^3.0.5",
     "@types/mdast": "^4.0.4",
@@ -48,7 +48,6 @@
     "oxfmt": "^0.81.0",
     "oxlint": "^1.96.0",
     "oxlint-tsgolint": "^7.0.2009",
-    "postcss": "^8.5.34",
     "rehype-katex": "^7.0.1",
     "rehype-rewrite": "^4.0.4",
     "rehype-unwrap-images": "^1.0.0",

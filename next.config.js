@@ -1,6 +1,13 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  turbopack: {
+    rules: {
+      '*.css': {
+        loaders: ['@tailwindcss/turbopack'],
+      },
+    },
+  },
   allowedDevOrigins: process.env.ALLOWED_DEV_ORIGINS?.split(',')
     .map((origin) => origin.trim())
     .filter(Boolean),
