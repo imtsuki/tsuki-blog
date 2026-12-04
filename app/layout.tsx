@@ -18,7 +18,7 @@ export const viewport: Viewport = globalViewport;
 export const metadata: Metadata = globalMetadata;
 
 const notoSerif = Noto_Serif_SC({
-  weight: ['400', '600', '900'],
+  weight: 'variable',
   display: 'swap',
   variable: '--google-font-noto-serif-sc',
   adjustFontFallback: false,
