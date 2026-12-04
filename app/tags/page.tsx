@@ -1,15 +1,16 @@
 import { type Metadata } from 'next';
 import Link from 'next/link';
 
-import { postsMetadata } from 'lib/content';
+import { getPostsMetadata } from 'lib/content';
 
 export const metadata: Metadata = {
   title: 'Tags',
   description: 'Tags',
 };
 
-const TagsPage = () => {
-  const tags = postsMetadata.reduce(
+const TagsPage = async () => {
+  const posts = await getPostsMetadata();
+  const tags = posts.reduce(
     (
       acc: Record<string, { title: string; slug: string; date: string }[]>,
       { slug, frontmatter: { title, date, tags } },

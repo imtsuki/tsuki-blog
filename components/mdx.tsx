@@ -10,6 +10,7 @@ import { Callout } from 'components/callout';
 import { Annotation } from 'components/annotation';
 
 import type { JSX } from 'react';
+import type { Compatible } from 'vfile';
 
 /** Custom components/renderers to pass to MDX. */
 export const mdxComponents = {
@@ -64,7 +65,7 @@ export const mdxComponents = {
   ),
 };
 
-export const MDXContent = async ({ source }: { source: string }) => {
-  const { default: Content } = await evaluate(source, mdxOptions);
+export const MDXContent = async ({ file }: { file: Compatible }) => {
+  const { default: Content } = await evaluate(file, mdxOptions);
   return <Content components={mdxComponents} />;
 };

@@ -14,14 +14,15 @@ import rehypeUnwrapImages from 'rehype-unwrap-images';
 
 import { visit } from 'unist-util-visit';
 import type { Element, Root } from 'hast';
+import type { VFile } from 'vfile';
 
 import { imageSize } from 'image-size';
 
 import { remarkTransformDirectives } from 'lib/directives';
 
-const injectImageSizeAttributes = (node: Element) => {
+const injectImageSizeAttributes = (node: Element, file: VFile) => {
   if (!node.properties || !node.properties.src) {
-    console.warn('img node without src', node);
+    console.warn(`img node without src in ${file.path ?? '<unknown>'}`, node);
     return;
   }
   const src = node.properties.src as string;
@@ -31,14 +32,14 @@ const injectImageSizeAttributes = (node: Element) => {
     node.properties.width = width;
     node.properties.height = height;
   } else {
-    console.warn(`Image ${src} is not local.`);
+    console.warn(`Image ${src} in ${file.path ?? '<unknown>'} is not local.`);
   }
 };
 
-const rehypeImageSize = () => (tree: Root) => {
+const rehypeImageSize = () => (tree: Root, file: VFile) => {
   visit(tree, 'element', (node) => {
     if (node.tagName === 'img') {
-      injectImageSizeAttributes(node);
+      injectImageSizeAttributes(node, file);
     }
   });
 };

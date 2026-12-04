@@ -1,10 +1,11 @@
 import { MetadataRoute } from 'next';
 
-import { postsMetadata } from 'lib/content';
+import { getPostsMetadata } from 'lib/content';
 
 import siteConfig from 'site.config';
 
-const sitemap = (): MetadataRoute.Sitemap => {
+const sitemap = async (): Promise<MetadataRoute.Sitemap> => {
+  const postsMetadata = await getPostsMetadata();
   const latestPostDate = postsMetadata[0] ? new Date(postsMetadata[0].frontmatter.date) : undefined;
 
   const routes: MetadataRoute.Sitemap = [
