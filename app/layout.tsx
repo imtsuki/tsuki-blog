@@ -12,7 +12,6 @@ import { globalViewport, globalMetadata } from './metadata';
 import siteConfig from 'site.config';
 
 import './globals.css';
-import 'katex/dist/katex.min.css';
 
 export const viewport: Viewport = globalViewport;
 export const metadata: Metadata = globalMetadata;

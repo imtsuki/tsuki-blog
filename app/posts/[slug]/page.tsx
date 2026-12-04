@@ -9,6 +9,8 @@ import { MDXContent } from 'components/mdx';
 
 import { globalMetadata } from 'app/metadata';
 
+import 'katex/dist/katex.min.css';
+
 export const dynamicParams = false;
 
 export const generateMetadata = async (props: PageProps<'/posts/[slug]'>): Promise<Metadata> => {
