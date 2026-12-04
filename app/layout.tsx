@@ -45,7 +45,7 @@ const RootLayout = ({ children }: LayoutProps<'/'>) => {
             <Link href="/" aria-label={`Home | ${siteConfig.title}`}>
               <Logo />
             </Link>
-            <nav className="flex space-x-4">
+            <nav className="flex gap-x-4">
               <Link href="/about">About</Link>
               <Link href="/tags">Tags</Link>
               <a href="/rss.xml" target="_blank">
@@ -54,7 +54,7 @@ const RootLayout = ({ children }: LayoutProps<'/'>) => {
             </nav>
           </header>
           <main className="mx-auto my-12">{children}</main>
-          <footer className="mx-auto my-12 flex max-w-prose items-baseline justify-between max-[480px]:flex-col max-[480px]:items-center max-[480px]:space-y-2">
+          <footer className="mx-auto my-12 flex max-w-prose items-baseline justify-between max-[480px]:flex-col max-[480px]:items-center max-[480px]:gap-y-2">
             <small>
               Copyright © {currentYear} {siteConfig.author.name}. Built with{' '}
               <a href="https://nextjs.org/" target="_blank" rel="noreferrer">
@@ -62,7 +62,7 @@ const RootLayout = ({ children }: LayoutProps<'/'>) => {
               </a>
               .
             </small>
-            <div className="flex justify-center space-x-1">
+            <div className="flex justify-center gap-x-1">
               <Github />
               <Twitter />
               <Mastodon />
