@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description: 'Tags',
 };
 
-const TagsPage = async () => {
+const TagsPage = () => {
   const tags = postsMetadata.reduce(
     (
       acc: Record<string, { title: string; slug: string; date: string }[]>,

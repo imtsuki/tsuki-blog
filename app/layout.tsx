@@ -1,9 +1,7 @@
-import React from 'react';
-
 import { type Metadata, type Viewport } from 'next';
 import Link from 'next/link';
 import { Noto_Serif_SC, Fira_Code } from 'next/font/google';
-import { Analytics } from '@vercel/analytics/react';
+import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 
 import { Logo } from 'components/logo';
@@ -11,7 +9,7 @@ import { Github, Twitter, Mastodon, Instagram, Telegram, Linkedin, Email } from 
 
 import { globalViewport, globalMetadata } from './metadata';
 
-import siteConfig from 'site.config.js';
+import siteConfig from 'site.config';
 
 import './globals.css';
 import 'katex/dist/katex.min.css';
@@ -37,7 +35,7 @@ const firaCode = Fira_Code({
 
 const currentYear = new Date().getFullYear();
 
-const RootLayout = ({ children }: { children: React.ReactNode }) => {
+const RootLayout = ({ children }: LayoutProps<'/'>) => {
   return (
     <html lang="en" className="bg-zinc-50 dark:bg-zinc-900 dark:text-white">
       <body>

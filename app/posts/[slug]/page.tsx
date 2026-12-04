@@ -3,7 +3,6 @@ import { type Metadata } from 'next';
 import { IconTag } from '@tabler/icons-react';
 
 import { getPostBySlug, postSlugs, postsMetadata } from 'lib/content';
-import * as Log from 'lib/log';
 
 import { Comments } from 'components/comments';
 import { MDXContent } from 'components/mdx';
@@ -12,14 +11,12 @@ import { globalMetadata } from 'app/metadata';
 
 export const dynamicParams = false;
 
-export const generateMetadata = async (props: {
-  params: Promise<{ slug: string }>;
-}): Promise<Metadata> => {
+export const generateMetadata = async (props: PageProps<'/posts/[slug]'>): Promise<Metadata> => {
   const params = await props.params;
   const metadata = postsMetadata.find((post) => post.slug === params.slug);
 
   if (!metadata) {
-    Log.warn('no metadata found for slug', params.slug);
+    console.warn('no metadata found for slug', params.slug);
     return {};
   }
 
@@ -37,7 +34,7 @@ export const generateMetadata = async (props: {
   };
 };
 
-const PostPage = async (props: { params: Promise<{ slug: string }> }) => {
+const PostPage = async (props: PageProps<'/posts/[slug]'>) => {
   const params = await props.params;
   const {
     frontmatter: { title, date, tags },

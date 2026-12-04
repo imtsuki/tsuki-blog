@@ -1,7 +1,7 @@
 import { Feed } from 'feed';
 
 import { postsMetadata } from 'lib/content';
-import siteConfig from 'site.config.js';
+import siteConfig from 'site.config';
 
 export const dynamic = 'force-static';
 
@@ -14,7 +14,7 @@ export const GET = async () => {
     id: siteConfig.url,
     link: siteConfig.url,
     image: `${siteConfig.url}/icon-512.png`,
-    favicon: `${siteConfig.url}/favicon.ico`,
+    favicon: `${siteConfig.url}/icon.svg`,
     copyright: siteConfig.author.name,
     author: {
       name: siteConfig.author.name,
