@@ -1,6 +1,9 @@
 import Image, { type ImageProps } from 'next/image';
 import Link from 'next/link';
+import { evaluate } from '@mdx-js/mdx';
 import { Tweet } from 'react-tweet';
+
+import { mdxOptions } from 'lib/compile';
 
 import { Callout } from 'components/callout';
 import { Annotation } from 'components/annotation';
@@ -46,4 +49,9 @@ export const mdxComponents = {
       <Tweet {...props} />
     </div>
   ),
+};
+
+export const MDXContent = async ({ source }: { source: string }) => {
+  const { default: Content } = await evaluate(source, mdxOptions);
+  return <Content components={mdxComponents} />;
 };

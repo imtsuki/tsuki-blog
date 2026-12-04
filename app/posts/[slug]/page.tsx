@@ -2,12 +2,11 @@ import { type Metadata } from 'next';
 
 import { IconTag } from '@tabler/icons-react';
 
-import { compileMDX } from 'lib/compile';
 import { getPostBySlug, postSlugs, postsMetadata } from 'lib/content';
 import * as Log from 'lib/log';
 
 import { Comments } from 'components/comments';
-import { mdxComponents } from 'components/mdx';
+import { MDXContent } from 'components/mdx';
 
 import { globalMetadata } from 'app/metadata';
 
@@ -45,8 +44,6 @@ const PostPage = async (props: { params: Promise<{ slug: string }> }) => {
     content: source,
   } = await getPostBySlug(params.slug);
 
-  const Content = await compileMDX(source);
-
   return (
     <>
       <article className="prose prose-zinc dark:prose-invert prose-headings:font-black mx-auto max-w-prose">
@@ -66,7 +63,7 @@ const PostPage = async (props: { params: Promise<{ slug: string }> }) => {
             </ul>
           </div>
         </header>
-        <Content components={mdxComponents} />
+        <MDXContent source={source} />
       </article>
       <Comments term={title} />
     </>

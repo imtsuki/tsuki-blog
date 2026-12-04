@@ -2,7 +2,7 @@ import path from 'node:path';
 import { readFileSync } from 'node:fs';
 import * as runtime from 'react/jsx-runtime';
 
-import { evaluate, type EvaluateOptions } from '@mdx-js/mdx';
+import { type EvaluateOptions } from '@mdx-js/mdx';
 
 import remarkDirective from 'remark-directive';
 import remarkGfm from 'remark-gfm';
@@ -59,8 +59,3 @@ export const mdxOptions = {
     ],
   ],
 } satisfies EvaluateOptions;
-
-export const compileMDX = async (source: string) => {
-  const { default: Content } = await evaluate(source, mdxOptions);
-  return Content;
-};
