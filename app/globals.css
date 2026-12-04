@@ -4,23 +4,21 @@
 
 @source inline('sr-only');
 
-@theme inline {
+@theme {
   --color-blurple: rgb(82, 0, 255);
   --color-franklin: rgb(60, 255, 208);
   --color-pernod: rgb(214, 243, 31);
   --color-hotbrick: rgb(255, 61, 0);
   --color-pep: rgb(255, 194, 231);
 
-  --font-noto-serif: var(--google-font-noto-serif-sc), var(--font-serif);
-  --font-fira-code: var(--google-font-fira-code), var(--font-mono);
-
   --max-width-prose: 640px;
 
   --shadow-highlight: inset 0 -0.5em 0 0;
 }
 
-@utility text-autospace-normal {
-  text-autospace: normal;
+@theme inline {
+  --font-noto-serif: var(--google-font-noto-serif-sc), var(--font-serif);
+  --font-fira-code: var(--google-font-fira-code), var(--font-mono);
 }
 
 @utility prose-zinc {
@@ -37,9 +35,11 @@
   }
 
   body {
-    @apply text-autospace-normal;
+    text-autospace: normal;
   }
+}
 
+@layer utilities {
   .shiki,
   .shiki span {
     color: var(--shiki-light);
@@ -87,9 +87,7 @@
   .prose .task-list-item input[type='checkbox'] {
     @apply mr-1.5;
   }
-}
 
-@layer utilities {
   .prose a[data-footnote-ref] {
     @apply font-fira-code font-normal no-underline before:content-['\['] after:content-['\]'];
   }
