@@ -1,4 +1,4 @@
-import { Viewport, Metadata } from 'next';
+import type { Viewport, Metadata } from 'next';
 import siteConfig from 'site.config';
 
 export const globalMetadata = {
